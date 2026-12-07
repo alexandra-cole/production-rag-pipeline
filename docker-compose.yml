@@ -1,0 +1,24 @@
+services:
+  rag-app:
+    build: .
+    image: production-rag-pipeline:latest
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      CHROMA_DIR: /app/.chroma
+    volumes:
+      - chroma-data:/app/.chroma   # vector index survives restarts (and is NOT re-embedded)
+    restart: unless-stopped
+
+  tests:
+    build: .
+    image: production-rag-pipeline:latest
+    profiles: ["test"]
+    env_file:
+      - .env
+    command: ["pytest", "-v"]
+
+volumes:
+  chroma-data:
