@@ -1,0 +1,20 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local vector store / model caches
+.chroma/
+.cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

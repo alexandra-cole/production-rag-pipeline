@@ -92,7 +92,7 @@ production-rag-pipeline/
 - About 2 GB of disk for PyTorch and the two small Hugging Face models, which download automatically on first run
 
 ```bash
-git clone https://github.com/<your-username>/production-rag-pipeline.git
+git clone https://github.com/alexandra-cole/production-rag-pipeline.git
 cd production-rag-pipeline
 uv python pin 3.11
 uv sync                 # creates .venv and installs runtime + dev dependencies
